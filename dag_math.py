@@ -208,18 +208,3 @@ def critical_path(graph, durations):
         path.append(end)
         end = prev[end]
     return path[::-1], total
-
-
-# ---------------------------------------------------------------------------
-# Self-test: run `python dag_math.py`
-# ---------------------------------------------------------------------------
-if __name__ == "__main__":
-    g = {"A": ["C"], "B": ["C"], "C": ["D"], "D": []}
-    d = {"A": 2, "B": 3, "C": 1, "D": 4}
-    print("In-degree :", in_degree(g))           # {'A': 0, 'B': 0, 'C': 2, 'D': 1}
-    print("Order     :", topological_sort(g))    # ['A', 'B', 'C', 'D']
-    print("Levels    :", parallel_levels(g))     # [['A', 'B'], ['C'], ['D']]
-    print("Critical  :", critical_path(g, d))    # (['B', 'C', 'D'], 8)
-
-    bad = {"X": ["Y"], "Y": ["Z"], "Z": ["Y"]}
-    print("Cycle     :", detect_cycle(bad))      # ['Y', 'Z', 'Y']
