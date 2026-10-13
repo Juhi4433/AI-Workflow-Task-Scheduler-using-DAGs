@@ -15,7 +15,6 @@ Two demos are provided so both outcomes of the math can be shown live:
 # DEMO 1: a valid DAG (a small software project)
 # Designed so that:
 #   - several tasks run in parallel (shows parallel_levels)
-#   - two routes compete (UI vs backend), so the critical path is meaningful
 # ---------------------------------------------------------------------------
 VALID_DEMO = {
     "graph": {

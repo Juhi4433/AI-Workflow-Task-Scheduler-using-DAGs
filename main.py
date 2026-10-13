@@ -9,7 +9,7 @@ main.py - Run the AI Workflow Task Scheduler.
 
 import argparse
 
-from dag_math import critical_path, detect_cycle, in_degree, parallel_levels, topological_sort
+from dag_math import detect_cycle, in_degree, parallel_levels, topological_sort
 from demo_graph import get_demo
 
 
@@ -44,11 +44,6 @@ def schedule(workflow):
     for i, batch in enumerate(parallel_levels(graph), start=1):
         print(f"  Batch {i}: {', '.join(batch)}")
 
-    # Step 4: longest chain = minimum project time.
-    path, total = critical_path(graph, durations)
-    print("Critical path   :", " -> ".join(path))
-    print(f"Minimum time    : {total} days")
-
 
 def main():
     parser = argparse.ArgumentParser(description="AI Workflow Task Scheduler using DAGs")
@@ -59,14 +54,18 @@ def main():
     if args.demo:
         workflow = get_demo(args.demo)
     else:
-        # Imported here so demo mode works without the Gemini package installed.
-        from llm_client import generate_workflow
-
         goal = args.goal or input("Enter your goal: ").strip()
         if not goal:
             goal = "i want to make an ecommerce website"
         print(f"\nAsking Gemini to plan: {goal!r} ...")
-        workflow = generate_workflow(goal)
+        try:
+            # Imported here so demo mode works without the Gemini package installed.
+            from llm_client import generate_workflow
+            workflow = generate_workflow(goal)
+        except Exception as e:
+            print(f"AI call failed: {e}")
+            print("Falling back to the valid demo.")
+            workflow = get_demo("valid")
 
     schedule(workflow)
 
