@@ -1,10 +1,9 @@
 """
 demo_graphs.py - Hardcoded sample workflows (no API key or internet needed).
 
-Each demo is a dict with two parts:
-    "graph"     : adjacency list {task: [tasks that depend on it]}
-                  an edge A -> B means "A must finish before B starts"
-    "durations" : {task: time in days}
+Each demo is a dict with one part:
+    "graph" : adjacency list {task: [tasks that depend on it]}
+              an edge A -> B means "A must finish before B starts"
 
 Two demos are provided so both outcomes of the math can be shown live:
     VALID_DEMO : a proper DAG       -> schedulable
@@ -27,16 +26,6 @@ VALID_DEMO = {
         "Test":                ["Deploy"],
         "Deploy":              [],
     },
-    "durations": {
-        "Define requirements": 2,
-        "Design UI": 3,
-        "Design database": 2,
-        "Build frontend": 5,
-        "Build backend": 7,
-        "Integrate": 2,
-        "Test": 3,
-        "Deploy": 1,
-    },
 }
 
 # ---------------------------------------------------------------------------
@@ -53,14 +42,6 @@ CYCLE_DEMO = {
         "Review code":  ["Fix bugs"],
         "Fix bugs":     ["Write code", "Release"],   # edge back to "Write code" = cycle
         "Release":      [],
-    },
-    "durations": {
-        "Plan project": 1,
-        "Set up repo": 1,
-        "Write code": 4,
-        "Review code": 2,
-        "Fix bugs": 2,
-        "Release": 1,
     },
 }
 
